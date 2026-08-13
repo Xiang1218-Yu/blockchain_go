@@ -39,9 +39,14 @@ func Base58Decode(input []byte) []byte {
 	result := big.NewInt(0)
 	zeroBytes := 0
 
+	// Leading 0x00 bytes are encoded as '1' (b58Alphabet[0]), not as 0x00.
+	// Count only the leading '1's so embedded '1's in the payload are not
+	// mistaken for leading zero bytes.
 	for _, b := range input {
-		if b == 0x00 {
+		if b == b58Alphabet[0] {
 			zeroBytes++
+		} else {
+			break
 		}
 	}
 
